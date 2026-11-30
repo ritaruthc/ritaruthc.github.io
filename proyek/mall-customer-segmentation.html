@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mall Customer Segmentation · Proyek Rita Ruth Chendra</title>
+  <meta name="description" content="Customer segmentation mal berdasarkan annual income dan spending score dengan tiga algoritma clustering.">
+  <meta name="theme-color" content="#f4f3fb">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='13' height='13' rx='4' fill='%236b5cf6'/%3E%3Crect x='17' y='2' width='13' height='13' rx='4' fill='%23b9b1ff'/%3E%3Crect x='2' y='17' width='13' height='13' rx='4' fill='%23141331'/%3E%3Crect x='17' y='17' width='13' height='13' rx='4' fill='%238a7dff'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#konten">Lewati ke konten</a>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="nav wrap">
+    <a class="brand" href="../index.html" aria-label="Rita Ruth Chendra, ke Beranda">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="brand-name">Rita<span class="brand-full"> Ruth Chendra</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu">
+      <span class="sr-only">Buka menu</span><span class="bars" aria-hidden="true"></span>
+    </button>
+    <nav id="menu" class="menu" aria-label="Navigasi utama">
+      <a href="../index.html">Beranda</a>
+      <a href="../tentang.html">Tentang</a>
+      <a href="../pengalaman.html">Pengalaman</a>
+      <a href="../proyek.html" aria-current="page">Proyek</a>
+      <a href="../prestasi.html">Prestasi</a>
+      <a class="btn btn-dark" href="#kontak">Hubungi saya</a>
+    </nav>
+  </header>
+
+  <main id="konten">
+    <section class="page-hero wrap">
+      <nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="../index.html">Beranda</a></li><li><a href="../proyek.html">Proyek</a></li><li aria-current="page">Mall Customer Segmentation</li></ol></nav>
+      <h1>Mall Customer Segmentation dengan Unsupervised Machine Learning</h1>
+      <p class="lead">Customer segmentation mal berdasarkan income dan spending score, dengan tiga algoritma clustering.</p>
+      <div class="detail-meta"></div>
+    </section>
+
+    <div class="wrap">
+      <figure class="figure narrow">
+        <img src="../assets/proj-mall-kmeans.jpg" width="448" height="356" alt="Hasil K-Means: 5 cluster pelanggan menurut annual income dan spending score">
+        <figcaption>Hasil K-Means: 5 cluster pelanggan beserta centroid-nya.</figcaption>
+      </figure>
+
+      <div class="case">
+        <article class="case-main">
+          <section class="case-sec"><h2>Masalah</h2><p>Mal belum tahu segmen pelanggannya berdasarkan pendapatan dan tingkat pengeluaran.</p></section>
+          <section class="case-sec"><h2>Data</h2><ul class="bullets"><li>200 pelanggan mal.</li><li>Dua variabel untuk clustering: annual income (ribu dolar) dan spending score (1 sampai 100).</li></ul></section>
+          <section class="case-sec"><h2>Metode</h2><ol class="steps"><li>K-Means dengan 5 cluster beserta centroid-nya.</li><li>Hierarchical Clustering, dibaca lewat dendrogram.</li><li>DBSCAN sebagai pembanding berbasis kepadatan.</li><li>Membandingkan hasil ketiga algoritma.</li></ol></section>
+          <section class="case-sec"><h2>Hasil</h2><ul class="bullets"><li>K-Means memisahkan 5 segmen: income dan spending score menengah, income tinggi dengan spending tinggi, income rendah dengan spending tinggi, income tinggi dengan spending rendah, serta income rendah dengan spending rendah.</li><li>Segmen income menengah dengan spending score menengah adalah kelompok paling padat di tengah plot.</li></ul></section>
+        </article>
+        <aside class="case-aside card glass" aria-label="Peran dan tools">
+          <h2>Peran saya</h2>
+          <p>Saya menerapkan dan membandingkan ketiga algoritma clustering.</p>
+          <h2>Tools dan metode</h2>
+          <div class="chips"><span>K-Means</span><span>Hierarchical Clustering</span><span>DBSCAN</span></div>
+        </aside>
+      </div>
+      <section aria-labelledby="galeri-judul">
+        <div class="section-head tight"><h2 id="galeri-judul">Hasil algoritma lain</h2></div>
+        <div class="gallery-grid"><figure><img src="../assets/proj-mall-dendrogram.jpg" width="448" height="355" alt="Dendrogram dari Hierarchical Clustering" loading="lazy"><figcaption>Dendrogram (Hierarchical Clustering)</figcaption></figure><figure><img src="../assets/proj-mall-dbscan.jpg" width="524" height="408" alt="Hasil pengelompokan DBSCAN" loading="lazy"><figcaption>Hasil DBSCAN</figcaption></figure></div>
+      </section>
+
+      <nav class="pager" aria-label="Proyek lain"><a class="prev" href="pemetaan-klaster-pabusur.html"><small><span aria-hidden="true">←</span> Sebelumnya</small><b>Pemetaan Klaster Kasus Pa&#x27;Busur</b></a></nav>
+      <div class="back-all"><a class="btn btn-ghost" href="../proyek.html">Kembali ke semua proyek</a></div>
+    </div>
+  </main>
+
+  <footer class="site-footer wrap" id="kontak">
+    <section class="contact card dark" aria-labelledby="kontak-judul" lang="en">
+      <svg class="swirl" viewBox="0 0 600 220" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M-20 60 C 120 200, 300 -40, 440 120 S 620 180, 640 80" />
+        <path d="M-20 90 C 140 230, 320 -10, 460 150 S 620 210, 640 110" />
+      </svg>
+      <h2 id="kontak-judul">Get in touch</h2>
+      <p>Open to internships, full-time roles, and data projects.</p>
+      <div class="contact-links">
+        <a class="btn btn-primary" href="mailto:ritaruthc@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 5h18v14H3zm2.2 2L12 11.6 18.8 7zM19 9.1l-7 4.8-7-4.8V17h14z"/></svg> ritaruthc@gmail.com</a>
+        <a class="btn btn-light" href="https://www.linkedin.com/in/rita-ruth-chendra" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3.5a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4zM3.2 9.4h3.6V21H3.2zm6 0h3.4V11h.1c.5-.9 1.7-1.9 3.5-1.9 3.7 0 4.4 2.4 4.4 5.6V21h-3.6v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21H9.2z"/></svg> LinkedIn</a>
+        <a class="btn btn-light" href="https://github.com/ritaruthc" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.6 1 1.6 1 .9 1.6 2.4 1.1 3 .8.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7 3.6 3.6 0 0 1 .1-2.7s.9-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7a3.9 3.9 0 0 1 1 2.7c0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg> GitHub</a>
+      </div>
+    </section>
+    <div class="footer-meta">
+      <span>© <span id="y">2026</span> Rita Ruth Chendra</span>
+      <nav aria-label="Tautan bawah">
+        <a href="../index.html">Beranda</a>
+        <a href="../tentang.html">Tentang</a>
+        <a href="../pengalaman.html">Pengalaman</a>
+        <a href="../proyek.html">Proyek</a>
+        <a href="../prestasi.html">Prestasi</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="../main.js"></script>
+</body>
+</html>

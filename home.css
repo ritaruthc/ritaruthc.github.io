@@ -1,0 +1,253 @@
+/* =====================================================================
+   BERANDA: perjalanan scroll (hanya dimuat index.html, setelah style.css)
+   Bawaan (statis): tanpa JS, "kurangi gerakan", hemat data, ?scene=off, atau WebGL2 tidak ada.
+     Proyek pilihan tampil sebagai 3 kartu, Pengalaman sebagai garis waktu biasa, portal disembunyikan.
+   html.jr-live  : dipilih skrip di <head>; assets/vendor/rita-journey.min.js menggerakkan portal, benang,
+                   galeri proyek, dan titik WebGL. Dari portal ke bawah, halaman berada di "ruang gelap".
+   html.jr-wide  : layar >= 900px dalam mode perjalanan; Proyek pilihan ditahan (pin) dan kartunya berpindah tata letak.
+   Kelas: portal, portal-pin, portal-title, showcase, sc-pin, sc-head, sc-all, sc-list, sc-item, sc-shot, sc-viz,
+   sc-text, xp, xp-list, xp-item, xp-node, xp-media, xp-blinds, xp-text, xp-org, xp-logo, xp-result, xp-link,
+   jr-world, jr-cells, jr-canvas, jr-thread, jr-labels, jl (label titik).
+   ===================================================================== */
+
+/* ---------- portal: tidak tampil di versi statis ---------- */
+.portal { display: none; }
+
+/* ---------- Proyek pilihan (statis: 3 kartu seperti daftar proyek) ---------- */
+.sc-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px 24px; margin-top: 96px; margin-bottom: 24px; }
+.sc-head h2 { margin: 0; font-size: clamp(1.9rem, 3.4vw, 2.6rem); line-height: 1.12; letter-spacing: -0.035em; }
+.sc-list { list-style: none; margin-top: 0; margin-bottom: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.sc-item {
+  position: relative; display: flex; flex-direction: column; overflow: hidden;
+  border-radius: var(--r-lg); background: var(--card); border: 1px solid var(--stroke); box-shadow: var(--shadow-sm);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+}
+.sc-shot { display: block; aspect-ratio: 16 / 10; background: #fff; border-bottom: 1px solid var(--stroke); overflow: hidden; }
+.sc-shot img { width: 100%; height: 100%; object-fit: cover; }
+.sc-viz { display: none; }
+.sc-text { display: flex; flex-direction: column; gap: 8px; padding: 18px 20px 20px; flex: 1; }
+.sc-text h3 { margin: 0; font-size: 1.1rem; line-height: 1.3; }
+.sc-text h3 a { text-decoration: none; }
+.sc-text h3 a::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+.sc-text h3 a:focus-visible { outline: none; }
+.sc-item:focus-within { outline: 3px solid var(--violet); outline-offset: 3px; }
+.sc-text p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+.sc-text .chips { margin-top: auto; padding-top: 6px; }
+.sc-text .tile-badge { z-index: 2; }
+
+/* ---------- Pengalaman (statis: garis waktu dengan foto) ---------- */
+.xp-list { position: relative; list-style: none; margin: 0; padding: 0 0 0 56px; display: grid; gap: 22px; }
+.xp-list::before {
+  content: ""; position: absolute; left: 17px; top: 18px; bottom: 18px; width: 2px; border-radius: 2px;
+  background: linear-gradient(180deg, var(--violet), rgba(107, 92, 246, 0.15));
+}
+.xp-item {
+  position: relative; display: grid; grid-template-columns: minmax(0, 290px) minmax(0, 1fr); gap: 26px; align-items: center;
+  padding: 16px; border-radius: var(--r-xl); background: var(--card); border: 1px solid var(--stroke); box-shadow: var(--shadow-sm);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+}
+.xp-node {
+  position: absolute; left: -47px; top: 50%; width: 18px; height: 18px; margin-top: -9px; border-radius: 50%;
+  background: #fff; border: 4px solid var(--violet); box-shadow: 0 0 0 5px var(--violet-soft);
+}
+.xp-media { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 18px; background: #e9e6f6; }
+.xp-media img { width: 100%; height: 100%; object-fit: cover; }
+.xp-blinds { display: none; }
+.xp-text { min-width: 0; padding: 4px 8px 4px 0; }
+.xp-text .tl-date { display: inline-block; }
+.xp-text h3 { margin: 10px 0 6px; font-size: 1.18rem; line-height: 1.3; }
+.xp-org { display: flex; align-items: center; gap: 10px; margin: 0; color: var(--muted); font-size: 0.92rem; font-weight: 600; }
+.xp-logo { flex: 0 0 auto; width: auto; height: 36px; padding: 3px 5px; border-radius: 9px; background: #fff; border: 1px solid var(--stroke); }
+.xp-result { margin: 12px 0 0; color: var(--ink-2); }
+.xp-link { display: inline-block; margin-top: 10px; font-weight: 700; color: #4a3fd0; text-decoration: none; }
+.xp-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+@media (max-width: 960px) {
+  .sc-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .xp-item { grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 18px; }
+}
+@media (max-width: 640px) {
+  .sc-list { grid-template-columns: 1fr; }
+  .xp-list { padding-left: 36px; }
+  .xp-list::before { left: 9px; }
+  .xp-node { left: -36px; top: 26px; margin-top: 0; width: 16px; height: 16px; border-width: 3px; }
+  .xp-item { grid-template-columns: 1fr; gap: 14px; padding: 12px; }
+  .xp-text { padding: 0 6px 6px; }
+}
+
+/* =====================================================================
+   MODE PERJALANAN
+   ===================================================================== */
+html.jr-live main { position: relative; }   /* wadah benang; sengaja tanpa z-index */
+
+/* lapisan di belakang konten: sel gelap (portal) + kanvas titik */
+.jr-world { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+.jr-cells, .jr-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* benang: SVG setinggi <main>, di bawah konten tapi di atas ruang gelap */
+.jr-thread { position: absolute; left: 0; top: 0; z-index: -1; pointer-events: none; overflow: visible; }
+.jr-thread .base { fill: none; stroke: rgba(138, 125, 255, 0.16); stroke-width: 1.5; stroke-dasharray: 2 7; stroke-linecap: round; }
+.jr-thread .glow { fill: none; stroke: url(#jr-thread-grad); stroke-width: 9; stroke-opacity: 0.16; stroke-linecap: round; }
+.jr-thread .line { fill: none; stroke: url(#jr-thread-grad); stroke-width: 2.4; stroke-linecap: round; }
+
+/* ---------- portal ---------- */
+html.jr-live .portal { display: block; position: relative; height: 230vh; }
+.portal-pin { position: sticky; top: 0; height: 100vh; display: grid; place-items: center; overflow: hidden; }
+.portal-title {
+  margin: 0; padding: 0 16px; max-width: 13ch; text-align: center; color: #fff;
+  font-size: clamp(2.5rem, 7.4vw, 6.4rem); font-weight: 800; line-height: 1; letter-spacing: -0.05em; text-wrap: balance;
+  opacity: 0; will-change: transform, opacity;
+}
+
+/* ---------- cerita data di ruang gelap ---------- */
+html.jr-live .story { color: #fff; }
+html.jr-live .story > .section-head {   /* judulnya sudah tampil besar di portal; tetap ada untuk pembaca layar */
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+html.jr-live .story-body { background: none; box-shadow: none; border-radius: 0; padding-left: 64px; padding-right: 0; }
+html.jr-live .story-card p { color: rgba(255, 255, 255, 0.82); }
+
+/* ---------- label titik (sumbu, nilai, legenda) ---------- */
+.jr-labels { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.jl {
+  position: absolute; left: 0; top: 0; white-space: nowrap; opacity: 0; visibility: hidden;
+  font-size: 0.76rem; font-weight: 600; line-height: 1.25; color: rgba(255, 255, 255, 0.82);
+}
+.jl.val { font-size: 0.72rem; font-weight: 700; color: #fff; }
+.jl.mon { font-size: 0.74rem; color: rgba(255, 255, 255, 0.74); }
+.jl.mon.under::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 4px; border-radius: 50%; background: #ee6a5f; vertical-align: 1px; }
+.jl.tick { font-size: 0.68rem; font-weight: 500; color: rgba(255, 255, 255, 0.52); }
+.jl.axis { font-size: 0.74rem; color: rgba(255, 255, 255, 0.68); }
+.jl.note { font-size: 0.78rem; color: rgba(255, 255, 255, 0.78); }
+.jl.legend { display: flex; flex-wrap: wrap; gap: 4px 16px; white-space: normal; font-size: 0.74rem; }
+.jl.legend span { display: inline-flex; align-items: center; white-space: nowrap; }
+.jl.legend i { display: inline-block; flex: 0 0 auto; margin-right: 6px; }
+.jl.legend i.dot { width: 9px; height: 9px; border-radius: 50%; }
+.jl.legend i.ring { width: 10px; height: 10px; border-radius: 50%; border: 1.5px dotted #fff; }
+.jl.legend i.line { width: 14px; height: 2px; border-radius: 1px; }
+html.story-ready .story-labels.jr-labels { display: block; }
+
+/* ---------- Proyek pilihan: HP dan tablet (tanpa pin) ---------- */
+html.jr-live .showcase { color: #fff; }
+html.jr-live .sc-head h2 { color: #fff; }
+html.jr-live .sc-all, html.jr-live .xp .link-arrow { color: #d4ceff; }
+html.jr-live .sc-item {
+  background: rgba(255, 255, 255, 0.05); border-color: rgba(255, 255, 255, 0.12); box-shadow: none;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+html.jr-live .sc-shot { border-bottom-color: rgba(255, 255, 255, 0.1); }
+html.jr-live .sc-viz { display: block; position: relative; height: 230px; }
+html.jr-live .sc-text p { color: rgba(255, 255, 255, 0.76); }
+html.jr-live .sc-text .tile-cat { color: #b9b1ff; }
+html.jr-live .sc-text .chips span { background: rgba(255, 255, 255, 0.1); color: #e4e0ff; }
+html.jr-live .sc-item:focus-within { outline-color: #fff; }
+html.jr-live:not(.jr-wide) .sc-list { grid-template-columns: 1fr; max-width: 560px; gap: 26px; }
+
+/* ---------- Proyek pilihan: layar lebar, ditahan; posisi kartu diatur rita-journey.min.js ---------- */
+html.jr-wide .showcase { position: relative; height: 420vh; }
+html.jr-wide .sc-pin { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+html.jr-wide .sc-head { position: absolute; left: 0; right: 0; top: max(92px, 11vh); margin: 0 auto; z-index: 3; }
+html.jr-wide .sc-list { display: block; position: static; }
+html.jr-wide .sc-item { position: static; display: block; overflow: visible; border: 0; background: none; border-radius: 0; }
+html.jr-wide .sc-item:focus-within { outline: none; }
+html.jr-wide .sc-shot {
+  position: absolute; left: 0; top: 0; z-index: 2; width: var(--fw, 600px); height: var(--fh, 375px);
+  border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 18px; transform-origin: 0 0; will-change: transform;
+  box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.75);
+}
+html.jr-wide .sc-viz { position: absolute; left: var(--vx, 60%); top: var(--vy, 20%); width: var(--vw, 30%); height: var(--vh, 30%); }
+html.jr-wide .sc-text {
+  position: absolute; left: var(--tx, 60%); top: var(--ty, 55%); width: var(--tw, 30%); z-index: 3; padding: 0;
+  opacity: 0; visibility: hidden; will-change: opacity, transform;
+}
+html.jr-wide .sc-text h3 { font-size: clamp(1.35rem, 2.1vw, 1.9rem); line-height: 1.15; letter-spacing: -0.03em; }
+html.jr-wide .sc-text h3 a::after { content: none; }
+html.jr-wide .sc-text h3 a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+html.jr-wide .sc-text p { font-size: 1rem; }
+html.jr-wide .sc-text .tile-badge { position: static; align-self: flex-start; }
+
+/* ---------- Pengalaman: benang jadi garis waktu, foto dibuka tirai ---------- */
+html.jr-live .xp { color: #fff; }
+html.jr-live .xp-list::before { content: none; }
+html.jr-live .xp-item {
+  background: rgba(255, 255, 255, 0.05); border-color: rgba(255, 255, 255, 0.12); box-shadow: none;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+html.jr-live .xp-node {
+  background: #1b1a44; border-color: rgba(185, 177, 255, 0.55); box-shadow: 0 0 0 5px rgba(107, 92, 246, 0.14);
+  transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+html.jr-live .xp-item.is-lit .xp-node { background: #fff; border-color: #8a7dff; box-shadow: 0 0 0 6px rgba(138, 125, 255, 0.3), 0 0 26px 6px rgba(138, 125, 255, 0.55); }
+html.jr-live .xp-media { background: #1b1a44; }
+html.jr-live .xp-blinds { position: absolute; inset: 0; display: grid; grid-template-rows: repeat(8, 1fr); }
+html.jr-live .xp-blinds i {
+  display: block; margin-bottom: -1px; background: #1b1a44; transform-origin: 50% 0;
+  transform: scaleY(calc(1 - clamp(0, var(--rv, 0) * 1.9 - var(--i) * 0.11, 1)));
+}
+html.jr-live .xp-text { opacity: calc(0.28 + 0.72 * var(--rv, 0)); transform: translateX(calc((1 - var(--rv, 0)) * 16px)); }
+html.jr-live .xp-text .tl-date { background: rgba(255, 255, 255, 0.12); }
+html.jr-live .xp-org { color: rgba(255, 255, 255, 0.7); }
+html.jr-live .xp-logo { border-color: transparent; }
+html.jr-live .xp-result { color: rgba(255, 255, 255, 0.86); }
+html.jr-live .xp-link { color: #d4ceff; }
+
+/* ---------- kontak di ruang gelap ---------- */
+html.jr-live .xp .section-foot .link-arrow { color: #d4ceff; }
+html.jr-live .contact.card.dark {
+  background: radial-gradient(420px 240px at 10% 115%, rgba(107, 92, 246, 0.42), transparent 70%), rgba(24, 22, 60, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.12); box-shadow: none;
+}
+html.jr-live .footer-meta { color: rgba(255, 255, 255, 0.62); }
+html.jr-live .footer-meta a { color: rgba(255, 255, 255, 0.9); }
+html.jr-live .footer-meta a:hover { color: #d4ceff; }
+html.jr-live .section-head h2 { color: inherit; }
+
+/* ---------- ukuran layar ---------- */
+@media (max-width: 899px) {
+  html.jr-live .story-body { padding-left: 12px; }
+}
+@media (max-width: 640px) {
+  html.jr-live .portal { height: 200vh; }
+  html.jr-live .sc-viz { height: 200px; }
+  .jl.val, .jl.mon { font-size: 0.6rem; }
+  .jl.mon.under::before { display: none; }
+  .jl.tick { font-size: 0.6rem; }
+  .jl.axis, .jl.note { font-size: 0.66rem; }
+  .jl.legend { font-size: 0.66rem; gap: 3px 10px; }
+}
+
+/* ---------- hero bersih: foto + awan partikel CSS (style.css); kartu melayang dan bola hiasan dihapus ----------
+   Saat titik WebGL sudah menggambar (story-ready), awan CSS disembunyikan supaya halo tidak dobel. */
+html.jr-live.story-ready .hero-visual::before, html.jr-live.story-ready .hero-visual::after { visibility: hidden; }
+.stat.has-logo { position: relative; padding-right: 78px; }
+.stat-logo { position: absolute; right: 20px; top: 50%; width: auto; height: 48px; transform: translateY(-50%); }
+@media (max-width: 640px) {
+  .stat.has-logo { padding-right: 58px; }
+  .stat-logo { right: 14px; height: 38px; }
+}
+
+/* judul bagian bergeser dari benang di layar lebar */
+@media (min-width: 900px) {
+  html.jr-live .sc-head h2, html.jr-live .xp > .section-head { padding-left: 64px; }
+}
+
+/* ---------- benang: tulang lurus dan kepala sebagai lapisan komposit (hanya transform, tanpa melukis ulang) ---------- */
+.jr-spine, .jr-spine-glow { position: absolute; z-index: -1; pointer-events: none; transform-origin: 50% 0; transform: scaleY(0); will-change: transform; }
+.jr-spine { width: 2.4px; margin-left: -1.2px; border-radius: 2px; background: linear-gradient(180deg, #8a7dff, #b9b1ff 10%, #ece9ff); }
+.jr-spine-glow { width: 9px; margin-left: -4.5px; border-radius: 5px; background: #b9b1ff; opacity: 0.16; }
+.jr-head { position: absolute; left: 0; top: 0; z-index: -1; width: 36px; height: 36px; pointer-events: none; will-change: transform; }
+.jr-head::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(closest-side, rgba(185, 177, 255, 0.75), rgba(138, 125, 255, 0)); }
+.jr-head::after { content: ""; position: absolute; left: 13.5px; top: 13.5px; width: 9px; height: 9px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 2px #8a7dff; }
+/* kartu proyek yang terbang: transform dan blur dikerjakan kompositor */
+html.jr-wide .sc-shot { will-change: transform, filter; }
+/* awan partikel CSS di hero berhenti berputar saat disembunyikan oleh halo WebGL */
+html.jr-live.story-ready .hero-visual::before, html.jr-live.story-ready .hero-visual::after { animation: none; }
+/* lapisan isi gelap hanya berubah opacity */
+.jr-world > div { will-change: opacity; }
+
+/* ---------- Lenis (scroll halus roda mouse; gaya bawaan dari dokumentasi Lenis) ---------- */
+html.lenis, html.lenis body { height: auto; }
+html.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis:not(.lenis-autoToggle).lenis-stopped { overflow: clip; }
+.lenis [data-lenis-prevent], .lenis [data-lenis-prevent-wheel], .lenis [data-lenis-prevent-touch] { overscroll-behavior: contain; }
+.lenis.lenis-smooth iframe { pointer-events: none; }
